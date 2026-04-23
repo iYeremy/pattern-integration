@@ -1,6 +1,5 @@
 package shipments;
 
-public interface ShippingStrategy{
-	
-	double calculateCost(double weight);
+public interface ShippingStrategy {
+    double calculateCost(double weight);
 }

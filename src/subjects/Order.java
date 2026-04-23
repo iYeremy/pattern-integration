@@ -1,38 +1,18 @@
 package subjects;
-
-import shipments.ShippingStrategy;
-
-import java.util.ArrayList;
-import java.util.List;
-
 import observers.Observer;
+import shipments.ShippingStrategy;
+import java.util.*;
 
-public class Order implements Subject {
-
-    private String id;
-    private String status;
-
-    private ShippingStrategy strategy;
+public abstract class Order implements Subject {
+    protected String id;
+    protected String status = "creado";
+    protected ShippingStrategy strategy;
     private List<Observer> observers = new ArrayList<>();
 
-    public Order(String id, ShippingStrategy strategy) {
-        this.id = id;
-        this.strategy = strategy;
-        this.status = "created";
-    }
-
-    public void addObserver(Observer observer) {
-        observers.add(observer);
-    }
-
-    public void removeObserver(Observer observer) {
-        observers.remove(observer);
-    }
-
+    public void addObserver(Observer o) { observers.add(o); }
+    public void removeObserver(Observer o) { observers.remove(o); }
     public void notifyObservers() {
-        for (Observer o : observers) {
-            o.update(id, status);
-        }
+        for (Observer o : observers) o.update(id, status);
     }
 
     public void setStatus(String status) {
@@ -40,19 +20,8 @@ public class Order implements Subject {
         notifyObservers();
     }
 
-    public String getStatus() {
-        return status;
-    }
-
-    public double calculateShipping(double weight) {
-        return strategy.calculateCost(weight);
-    }
-
-    public void setShippingStrategy(ShippingStrategy strategy) {
-        this.strategy = strategy;
-    }
-
-    public String getId() {
-        return id;
-    }
+    public void setShippingStrategy(ShippingStrategy s) { this.strategy = s; }
+    public double calculateShipping(double weight) { return strategy.calculateCost(weight); }
+    public String getId() { return id; }
+    public String getStatus() { return status; }
 }

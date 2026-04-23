@@ -1,13 +1,8 @@
 package notifications;
 
 public class EncryptionDecorator extends NotificationDecorator {
-
-    public EncryptionDecorator(Notification wrappee) {
-        super(wrappee);
-    }
-
+    public EncryptionDecorator(Notification n) { super(n); }
     public void send(String message) {
-        String encrypted = "ENC(" + message + ")";
-        super.send(encrypted);
+        super.send("ENC{" + message + "}");
     }
 }

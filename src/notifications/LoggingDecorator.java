@@ -1,13 +1,9 @@
 package notifications;
 
 public class LoggingDecorator extends NotificationDecorator {
-
-    public LoggingDecorator(Notification wrappee) {
-        super(wrappee);
-    }
-
+    public LoggingDecorator(Notification n) { super(n); }
     public void send(String message) {
-        System.out.println("[LOG] Sending notification...");
+        System.out.print("[LOG] ");
         super.send(message);
     }
 }
